@@ -9,7 +9,7 @@ type Blockchain struct {
 	Blocks []*Block
 }
 
-// NewBlockchain initializes blockchain with personalized Genesis block
+//initializes blockchain with personalized Genesis block
 func NewBlockchain(rollNumber string) *Blockchain {
 
 	// Calculate sum of digits of roll number
@@ -45,7 +45,6 @@ func (bc *Blockchain) AddBlock(transaction string, nonce int) {
 	bc.Blocks = append(bc.Blocks, newBlock)
 }
 
-// ListBlocks prints all blocks neatly
 func (bc *Blockchain) ListBlocks() {
 	fmt.Println("=========== BLOCKCHAIN ===========")
 	for _, block := range bc.Blocks {
@@ -60,7 +59,7 @@ func (bc *Blockchain) ListBlocks() {
 	}
 }
 
-// ChangeBlock modifies transaction of given block and recalculates its hash
+// Modify Block
 func (bc *Blockchain) ChangeBlock(index int, newTransaction string) {
 	if index <= 0 || index >= len(bc.Blocks) {
 		fmt.Println("Invalid block index. Cannot tamper Genesis block.")
@@ -79,7 +78,7 @@ func (bc *Blockchain) ChangeBlock(index int, newTransaction string) {
 	block.Hash = CalculateHash(data)
 }
 
-// VerifyChain checks blockchain integrity
+// Verify
 func (bc *Blockchain) VerifyChain() bool {
 
 	for i := 1; i < len(bc.Blocks); i++ {
@@ -96,12 +95,10 @@ func (bc *Blockchain) VerifyChain() bool {
 
 		recalculatedHash := CalculateHash(data)
 
-		// Check hash integrity
 		if current.Hash != recalculatedHash {
 			return false
 		}
 
-		// Check chain linking
 		if current.PreviousHash != previous.Hash {
 			return false
 		}
@@ -109,3 +106,4 @@ func (bc *Blockchain) VerifyChain() bool {
 
 	return true
 }
+
