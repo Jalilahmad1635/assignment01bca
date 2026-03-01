@@ -16,13 +16,12 @@ type Block struct {
 	Hash         string
 }
 
-// CalculateHash calculates SHA-256 hash of the given string
+// calculates SHA-256 hash
 func CalculateHash(stringToHash string) string {
 	hash := sha256.Sum256([]byte(stringToHash))
 	return hex.EncodeToString(hash[:])
 }
 
-// NewBlock creates a new block
 func NewBlock(transaction string, nonce int, previousHash string, index int) *Block {
 	block := &Block{
 		Index:        index,
@@ -42,3 +41,4 @@ func NewBlock(transaction string, nonce int, previousHash string, index int) *Bl
 
 	return block
 }
+
